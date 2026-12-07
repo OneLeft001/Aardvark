@@ -7,19 +7,77 @@ def text_to_list(to_list, text_content):
             break
         to_list.append(line.strip())
 
+#Similar to txt to list, but specifically uses split.
+#If I used one function for both the csv, and txt, then it makes
+#Iterating more difficult
+def csv_to_list(to_list, csv_content):
+    while True:
+        line = csv_content.readline()
+        if not line:
+            break
+        to_list.append(line.strip().split(","))
+
+
+def display_options(choice_index, choices_list):
+    choice_index = int(choice_index)
+    print(choices_list[choice_index])
 
 def main():
     story_file_name = "the_story_file.txt"
     choices_file_name = "the_choices_file.csv"
     story_list = []
+    choices_list = []
 
     access_mode = "r"
-    text_content = open(story_file_name, access_mode)
+    story_content = open(story_file_name, access_mode)
+    choice_content = open(choices_file_name, access_mode)
     #print(text_content.read())
-    text_to_list(story_list, text_content)
-    for i in story_list:
-        print(i)
+    text_to_list(story_list, story_content)
+    csv_to_list(choices_list, choice_content)
+
+    
+    
     print("The Itsy Bitsy Aardvark")
+
+    user_input = ""
+    letters = ["a", "b", "c", "d", "e"]
+    #Display each choice
+    for i in choices_list:
+        #print(i[0])
+        for j, k in enumerate(i):
+            if(j == 0):
+                print(f"Please choose {k}:")
+                continue
+            l = j-1
+            print(f"{letters[l]}) {i[j]}")
+            l = j
+        
+        user_input = input("Continue")
+
+
+
+
+
+
+
+
+    #Come back to this later
+    '''
+    options_unorganized_list = []
+    for i in story_list:
+        #print(i)
+        for j in i:
+            if(j.isnumeric()):
+                #display_options(j, choices_list)
+                #print(j)
+                options_unorganized_list.append(int(j))
+
+    #options_unorganized_list = list(dict.fromkeys(options_unorganized_list))
+
+    for i in options_unorganized_list:
+        print(i)
+    '''
+    
 
 
 
