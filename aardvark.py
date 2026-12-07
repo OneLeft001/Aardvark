@@ -35,18 +35,18 @@ def set_user_answers(choices_list, letters, user_input, user_answers):
 
             user_input = input("Enter choice (a-e): ").lower()
 
-        #user_input switches from a letter to a number to be used as an index
+        #user_input switches from letter to word: i[index of word]
         match user_input:
-            case "a": #Would've liked to do letters[0], but apparently it's invalid syntax
-                user_input = 1
+            case "a": 
+                user_input = i[1]
             case "b":
-                user_input = 2
+                user_input = i[2]
             case "c":
-                user_input = 3
+                user_input = i[3]
             case "d":
-                user_input = 4
+                user_input = i[4]
             case "e":
-                user_input = 5
+                user_input = i[5]
             case _:
                 user_input = "Issue with user_input"
 
@@ -82,8 +82,31 @@ def main():
     for i in user_answers:
         print(i)
 
+    print()
+    reform_story = ""
+    for i in story_list:
+        #print(i)
+        for j in i:
+            if(j == "_"):
+                continue
 
+            if(j.isnumeric()):
+                change_number = int(j)
+                #print(j)
+                #reform_story.append(user_answers[change_number-1])
+                reform_story += user_answers[change_number-1]
+                continue
+            #print(j)
+            #reform_story.append(j)
+            if(j.isupper()):#This is just one way to make the story format as lines. Originally I intended on doing if(j == "."), but one of the lines doesn't have  ".", fortunately they all start with a capitalized letter!
+                reform_story += f"\n{j}"
+                continue
+            reform_story += j
 
+    print(reform_story)
+    #for i in reform_story:
+        #print(i)
+                
 
 
     #Come back to this later
