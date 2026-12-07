@@ -35,6 +35,21 @@ def set_user_answers(choices_list, letters, user_input, user_answers):
 
             user_input = input("Enter choice (a-e): ").lower()
 
+        #user_input switches from a letter to a number to be used as an index
+        match user_input:
+            case "a": #Would've liked to do letters[0], but apparently it's invalid syntax
+                user_input = 1
+            case "b":
+                user_input = 2
+            case "c":
+                user_input = 3
+            case "d":
+                user_input = 4
+            case "e":
+                user_input = 5
+            case _:
+                user_input = "Issue with user_input"
+
         user_answers.append(user_input)
         user_input = ""
 
