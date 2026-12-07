@@ -22,16 +22,36 @@ def display_options(choice_index, choices_list):
     choice_index = int(choice_index)
     print(choices_list[choice_index])
 
+
+def set_user_answers(choices_list, letters, user_input, user_answers):
+    for i in choices_list:
+        while user_input not in letters: #answer != a, b, c, d, e
+            for j, k in enumerate(i):
+                if(j == 0): #index zero holds the choice description
+                    print(f"Please choose {k}:")
+                    continue
+                l = j-1 #The amount of letters is one index shorter than the choice list row
+                print(f"{letters[l]}) {i[j]}")
+
+            user_input = input("Enter choice (a-e): ").lower()
+
+        user_answers.append(user_input)
+        user_input = ""
+
+
 def main():
     story_file_name = "the_story_file.txt"
     choices_file_name = "the_choices_file.csv"
     story_list = []
+    letters = ["a", "b", "c", "d", "e"]
     choices_list = []
+    user_answers = []
+    user_input = ""
 
     access_mode = "r"
     story_content = open(story_file_name, access_mode)
     choice_content = open(choices_file_name, access_mode)
-    #print(text_content.read())
+    
     text_to_list(story_list, story_content)
     csv_to_list(choices_list, choice_content)
 
@@ -39,23 +59,13 @@ def main():
     
     print("The Itsy Bitsy Aardvark")
 
-    user_input = ""
-    letters = ["a", "b", "c", "d", "e"]
-    #Display each choice
-    for i in choices_list:
-        #print(i[0])
-        for j, k in enumerate(i):
-            if(j == 0):
-                print(f"Please choose {k}:")
-                continue
-            l = j-1
-            print(f"{letters[l]}) {i[j]}")
-            l = j
-        
-        user_input = input("Continue")
+    #Display each choice and retrieve answers
+    set_user_answers(choices_list, letters, user_input, user_answers)
 
 
 
+    for i in user_answers:
+        print(i)
 
 
 
