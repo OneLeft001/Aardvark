@@ -1,15 +1,13 @@
 import csv
 
-def text_to_list(to_list, text_content):
+def text_to_list(to_list, text_content, user_answers):
     while True:
         line = text_content.readline()
         if not line:
             break
-        to_list.append(line.strip())
+        #When loading in the txt line-by-line, each line also gets modified to have the user's answer before appending to a list.
+        to_list.append(update_line_with_answers(line.strip(), user_answers))
 
-#Similar to txt to list, but specifically uses split.
-#If I used one function for both the csv, and txt, then it makes
-#Iterating more difficult; at least as I've encountered.
 def csv_to_list(to_list, csv_content):
     while True:
         line = csv_content.readline()
@@ -43,17 +41,14 @@ def letter_to_word(user_input, words, letters):
         if(user_input == i):#User answer index is equal to A-index in words
             return j
 
-def update_story_with_answers(story_list, user_answers):
+def update_line_with_answers(story_line, user_answers):
     updated_story = ""
-    for i in story_list:
+    for i in story_line:
         for j in i:
             if(j == "_"):
                 continue
             if(j.isnumeric()):
                 updated_story += user_answers[int(j)-1]#adjust index to replace number with user input
-                continue
-            if(j.isupper()):#This is just one way to make the story format as lines. Originally I intended on doing; if(j == "."), but one of the lines doesn't have  ".", fortunately they all start with a capitalized letter!
-                updated_story += f"\n{j}"
                 continue
             updated_story += j
     return updated_story
@@ -66,7 +61,6 @@ def main():
     choices_list = []
     user_answers = []
     user_input = ""
-    reformed_story = ""
 
     access_mode = "r"
     story_content = open(story_file_name, access_mode)
@@ -75,19 +69,19 @@ def main():
 
     print("The Itsy Bitsy Aardvark")
 
-    #Convert files into lists
-    text_to_list(story_list, story_content)
+    #Convert csv into list
     csv_to_list(choices_list, choice_content)
     
     #Display each choice and retrieve answers
     set_user_answers(choices_list, letters, user_input, user_answers)
 
-    #Modify the story with user's answers
-    reformed_story = update_story_with_answers(story_list, user_answers)
+    #Modify the story with user's answers & append to list
+    text_to_list(story_list, story_content, user_answers)
     
     #Display the final result
-    print("\n\nYour Completed Story:")
-    print(reformed_story)
+    print("\n\nYour Completed Story:\n")
+    for i in story_list:
+        print(i)
     
 
 main()
