@@ -29,24 +29,19 @@ def set_user_answers(choices_list, letters, user_input, user_answers):
 
             user_input = input("Enter choice (a-e): ").lower()
 
-        user_answers.append(letter_to_word(user_input, i).upper())
+        user_answers.append(letter_to_word(user_input, i, letters).upper())
         user_input = ""
 
-#user_input switches from letter to word: words[index of word]
-def letter_to_word(user_input, words):
-    match user_input:
-        case "a": #letters[0] is invalid syntax.....
-            return words[1]
-        case "b":
-            return words[2]
-        case "c":
-            return words[3]
-        case "d":
-            return words[4]
-        case "e":
-            return words[5]
-        case _:
-            return "Issue with user_input"
+#Returns word based on user_input
+def letter_to_word(user_input, words, letters):
+    #The length of letters, and the length of words, have an index that remains practically in step; with minimal adjustment.
+    for i, j in enumerate(letters):
+        if(user_input == j):
+            user_input = i + 1#Declares index number based on user_input's letter +1 accounting for index 0
+            break
+    for i, j in enumerate(words):
+        if(user_input == i):#User answer index is equal to A-index in words
+            return j
 
 def update_story_with_answers(story_list, user_answers):
     updated_story = ""
